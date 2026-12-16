@@ -183,7 +183,7 @@ function haptic(ms = 8) {
 }
 function clamp(n, lo, hi) { return Math.min(hi, Math.max(lo, n)); }
 function titleCase(s) {
-  return String(s ?? "").replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  return String(s ?? "").replace(/_/g, " ").replace(/(^|\s)\S/g, (c) => c.toUpperCase());
 }
 
 /** Approximate RGB for a colour temperature (Tanner Helland). */
@@ -908,7 +908,7 @@ function createDashboard(host, root) {
     bind(() => {
       const t = num(CLIMATE.temp);
       const unit = get(CLIMATE.temp)?.attributes?.unit_of_measurement || "°";
-      setText(tempV, t == null ? "—" : `${Math.round(t)}${unit.startsWith("°") ? "°" : ` ${unit}`}`);
+      setText(tempV, t == null ? "—" : `${Math.round(t)}${unit.startsWith("°") ? unit : ` ${unit}`}`);
       const hm = num(CLIMATE.humidity);
       setText(humV, hm == null ? "—" : `${Math.round(hm)}%`);
       const p = get(CLIMATE.presence);
