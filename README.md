@@ -23,6 +23,22 @@ Copy `custom_components/bedroom_dashboard` into `/config/custom_components/bedro
 
 Install updates through HACS and restart Home Assistant. Frontend assets are bundled inside the integration and versioned to avoid stale browser caches.
 
+## Design (v2)
+
+Version 2 is a full, mobile-first redesign:
+
+- Phone layout first, scaling up to two-column tablet and desktop layouts
+- Light tiles you tap to switch and slide sideways to dim, tinted with each bulb's real colour
+- Bottom-sheet controls on phones (dialogs on desktop) for brightness, warmth, colour and the individual fan bulbs
+- Fan speed, curtains with a live window preview, Wally with contextual Start/Pause, suction, and a settings sheet for mopping, volume, Do Not Disturb and upkeep
+- Media card with artwork, transport, volume and announcements
+- At-a-glance room summary, climate, presence and sensor status
+- Safe-area aware (iPhone notch/home bar), keyboard accessible, and respects reduced motion
+
+### Classic design
+
+The original v1 design is kept, fully working, at **`/bedroom-classic`** (hidden from the sidebar). There's also a **Classic view** link at the bottom of the new dashboard. Its files live in `custom_components/bedroom_dashboard/frontend/classic/`.
+
 ## Features
 
 - Native `/bedroom` sidebar panel with `mdi:bed`
