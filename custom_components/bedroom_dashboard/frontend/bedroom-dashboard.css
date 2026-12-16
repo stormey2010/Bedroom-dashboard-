@@ -339,7 +339,7 @@ button:disabled { cursor: default; }
   width: var(--level);
   background: linear-gradient(90deg, rgba(var(--glow), 0.12), rgba(var(--glow), 0.3));
   border-right: 2px solid rgba(var(--glow), 0.0);
-  transition: width 0.45s var(--ease), background 0.4s ease;
+  transition: width 0.22s var(--ease), background 0.3s ease;
 }
 .light-tile.sliding .light-fill { transition: none; border-right-color: rgba(var(--glow), 0.9); }
 .light-tile.on {
@@ -696,7 +696,7 @@ button:disabled { cursor: default; }
   background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line);
   cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none;
 }
-.bar-fill { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, rgba(var(--glow), 0.55), rgba(var(--glow), 0.95)); transition: width 0.3s var(--ease); }
+.bar-fill { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, rgba(var(--glow), 0.55), rgba(var(--glow), 0.95)); transition: width 0.18s var(--ease); }
 .bar:active .bar-fill { transition: none; }
 .bar-content { position: absolute; inset: 0; display: flex; align-items: center; gap: 10px; padding: 0 20px; font-weight: 800; font-size: 1.15rem; color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45); }
 .bar-content .ic { font-size: 1.3rem; }
