@@ -10,6 +10,9 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 
 from .const import (
+    CLASSIC_MODULE_URL,
+    CLASSIC_PANEL_ELEMENT,
+    CLASSIC_PANEL_URL_PATH,
     DATA_STATIC_REGISTERED,
     DOMAIN,
     MODULE_URL,
@@ -34,8 +37,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         domain_data[DATA_STATIC_REGISTERED] = True
 
     # Replace the legacy YAML panel at the same URL if the user is migrating.
-    if frontend.async_panel_exists(hass, PANEL_URL_PATH):
-        frontend.async_remove_panel(hass, PANEL_URL_PATH)
+    for url_path in (PANEL_URL_PATH, CLASSIC_PANEL_URL_PATH):
+        if frontend.async_panel_exists(hass, url_path):
+            frontend.async_remove_panel(hass, url_path)
 
     await panel_custom.async_register_panel(
         hass,
@@ -46,10 +50,23 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         module_url=MODULE_URL,
         require_admin=False,
     )
+
+    # The classic (v1) design stays reachable at /bedroom-classic without
+    # cluttering the sidebar.
+    await panel_custom.async_register_panel(
+        hass,
+        frontend_url_path=CLASSIC_PANEL_URL_PATH,
+        webcomponent_name=CLASSIC_PANEL_ELEMENT,
+        sidebar_title=None,
+        sidebar_icon=None,
+        module_url=CLASSIC_MODULE_URL,
+        require_admin=False,
+    )
     return True
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Unload Bedroom Dashboard."""
     frontend.async_remove_panel(hass, PANEL_URL_PATH, warn_if_unknown=False)
+    frontend.async_remove_panel(hass, CLASSIC_PANEL_URL_PATH, warn_if_unknown=False)
     return True
