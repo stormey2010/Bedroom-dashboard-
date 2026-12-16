@@ -2,7 +2,7 @@
 
 DOMAIN = "bedroom_dashboard"
 NAME = "Bedroom Dashboard"
-VERSION = "2.0.0"
+VERSION = "2.0.1"
 
 PANEL_ELEMENT = "bedroom-dashboard"
 PANEL_TITLE = "Bedroom"
