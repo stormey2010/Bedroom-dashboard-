@@ -22,6 +22,7 @@ const LIGHTS = [
   { id: "light.fan_light", name: "Fan Light", icon: "lightbulb", members: "fanLights" },
   { id: "light.corner_lamp", name: "Corner Lamp", icon: "lamp-floor" },
   { id: "light.nightstand_light_light", name: "Nightstand", icon: "lamp" },
+  { id: "light.candle_warmer", name: "Candle Warmer", icon: "flame" },
 ];
 const FAN_LIGHTS = [
   { id: "light.smart_rgbtw_bulb_3", name: "Fan Bulb 1", icon: "lightbulb" },
@@ -137,6 +138,7 @@ const ICONS = {
   "check": "<path d=\"M20 6 9 17l-5-5\"/>",
   "droplets": "<path d=\"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z\"/><path d=\"M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97\"/>",
   "fan": "<path d=\"M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618l1.45-5.412Z\"/><path d=\"M12 12v.01\"/>",
+  "flame": "<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/>",
   "focus": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/>",
   "headphones": "<path d=\"M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3\"/>",
   "house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>",
@@ -391,7 +393,7 @@ function createDashboard(host, root) {
   let saveTimer = 0;
   function rememberBrightness(states) {
     let changed = false;
-    lightTargets("light.all_lights").forEach((id) => {
+    new Set(LIGHTS.flatMap((l) => lightTargets(l.id))).forEach((id) => {
       const e = states?.[id];
       const b = e?.state === "on" ? e.attributes?.brightness : null;
       if (b > 0 && lastBrightness.get(id) !== b) { lastBrightness.set(id, b); changed = true; }
